@@ -1,0 +1,14 @@
+name = "suthida-sunweb"
+compatibility_date = "2024-09-01"
+pages_build_output_dir = "."
+
+# Cloudflare D1 Database Binding
+[[d1_databases]]
+binding = "DB"
+database_name = "suthida_portfolio_db"
+database_id = "suthida_portfolio_db"
+
+# Cloudflare R2 Object Storage Bucket Binding (for Images and PDF Files)
+[[r2_buckets]]
+binding = "PORTFOLIO_BUCKET"
+bucket_name = "portfolio-assets"

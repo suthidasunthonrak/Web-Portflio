@@ -1,0 +1,17 @@
+{
+  "name": "suthida-portfolio",
+  "version": "1.0.0",
+  "description": "ICT Student Web Portfolio for Suthida Sunthonrak",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "login": "wrangler login",
+    "db:create": "wrangler d1 create suthida_portfolio_db",
+    "db:init": "wrangler d1 execute suthida_portfolio_db --local --file=schema.sql",
+    "db:migrate": "wrangler d1 execute suthida_portfolio_db --remote --file=schema.sql",
+    "deploy": "wrangler pages deploy . --project-name=suthida-sunweb"
+  },
+  "devDependencies": {
+    "wrangler": "^4.133.0"
+  }
+}

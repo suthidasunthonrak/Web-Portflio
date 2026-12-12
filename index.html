@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suthida Sunthonrak | Network & Cloud Infrastructure Engineer</title>
+  <meta name="description" content="Portfolio of Suthida Sunthonrak (สุธิดา สุนทรรักษ์) - ICT Student & Network & Cloud Infrastructure Engineer. Specialized in Routing & Switching, Network Security, and Network Automation with Python.">
+
+  <!-- Google Fonts: Playfair Display, Fira Code, Nunito Sans, Plus Jakarta Sans, Prompt & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Nunito+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#005073',
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#00bceb', // Cisco Cyber Cyan
+              600: '#049fd9', // Cisco Core Blue
+              700: '#005073', // Cisco Deep Enterprise Navy
+              800: '#003b54',
+              900: '#002738',
+              950: '#001620',
+            }
+          },
+          fontFamily: {
+            sans: ['"Nunito Sans"', '"Plus Jakarta Sans"', 'Prompt', '"Noto Sans KR"', 'sans-serif'],
+            mono: ['"Fira Code"', '"Space Mono"', 'monospace'],
+            fira: ['"Fira Code"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-white text-slate-800 dark:bg-[#060c18] dark:text-slate-100 min-h-screen transition-colors duration-300 relative overflow-x-hidden selection:bg-[#005073] selection:text-white hero-reveal-active">
+
+  <!-- ==================== CISCO CYBER TOPOLOGY BACKGROUND ==================== -->
+  <!-- HTML5 Canvas for Interactive Network Topology Mesh & Data Packet Pulses -->
+  <canvas id="glam-canvas"></canvas>
+
+  <!-- Soft Ambient Light Follower (Cisco Blue / Cyan) -->
+  <div id="cursor-glow"></div>
+
+  <!-- Ambient Cisco Blue & Cyan background accents -->
+  <div class="fixed -top-40 -left-40 w-[32rem] h-[32rem] bg-sky-500/10 dark:bg-sky-950/25 rounded-full blur-[130px] pointer-events-none z-0"></div>
+  <div class="fixed top-1/2 -right-40 w-[35rem] h-[35rem] bg-brand-600/10 dark:bg-brand-950/30 rounded-full blur-[140px] pointer-events-none z-0"></div>
+
+  <!-- ==================== 1. STICKY TOP NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo / Brand: Portfolio -->
+        <a href="#about" data-page="about" onclick="window.portfolioApp.navigateTo('about', event)" class="flex items-center gap-2 group py-1.5 focus:outline-none">
+          <span class="font-extrabold text-xl tracking-tight text-brand-600 dark:text-brand-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors">
+            Portfolio
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links: About | Certifications | Labs & Projects | Experience & Education | Contact -->
+        <nav class="hidden lg:flex items-center space-x-1.5 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#about" data-page="about" onclick="window.portfolioApp.navigateTo('about', event)" class="nav-page-link px-3.5 py-2 rounded-xl transition-all" data-i18n="nav_about">About</a>
+          <a href="#certifications" data-page="certifications" onclick="window.portfolioApp.navigateTo('certifications', event)" class="nav-page-link px-3.5 py-2 rounded-xl transition-all" data-i18n="nav_certifications">Certifications</a>
+          <a href="#projects" data-page="projects" onclick="window.portfolioApp.navigateTo('projects', event)" class="nav-page-link px-3.5 py-2 rounded-xl transition-all" data-i18n="nav_projects">Labs &amp; Projects</a>
+          <a href="#experience" data-page="experience" onclick="window.portfolioApp.navigateTo('experience', event)" class="nav-page-link px-3.5 py-2 rounded-xl transition-all" data-i18n="nav_exp_edu">Experience &amp; Education</a>
+          <a href="#contact" data-page="contact" onclick="window.portfolioApp.navigateTo('contact', event)" class="nav-page-link px-3.5 py-2 rounded-xl transition-all" data-i18n="nav_contact">Contact</a>
+        </nav>
+
+        <!-- Right Utilities: Language Switcher (TH / EN / KO) & Dark Mode & Mobile Menu -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <!-- Combined Single Button Capsule: Language & Theme -->
+          <div class="flex items-center rounded-2xl border border-slate-200/90 dark:border-brand-900/70 bg-white/80 dark:bg-[#0c162c]/80 backdrop-blur-md shadow-xs hover:border-brand-300 dark:hover:border-brand-700 transition-all p-1">
+            <!-- Language Switcher Section -->
+            <button id="lang-toggle-btn" class="flex items-center px-2.5 py-1 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-[#081226] transition-colors focus:outline-none cursor-pointer" title="Switch Language / สลับภาษา / 언어 변경 (TH / EN / KO)">
+              <span id="lang-badge" class="tracking-wide select-none"><span class="text-brand-700 dark:text-brand-400 font-bold">TH</span><span class="text-slate-400 dark:text-slate-500 mx-1 font-normal">/</span><span class="text-slate-400 dark:text-slate-500 font-medium">EN</span><span class="text-slate-400 dark:text-slate-500 mx-1 font-normal">/</span><span class="text-slate-400 dark:text-slate-500 font-medium">KO</span></span>
+            </button>
+
+            <!-- Subtle Vertical Divider -->
+            <div class="w-px h-4 bg-slate-200 dark:bg-brand-900/80 mx-0.5"></div>
+
+            <!-- Theme Toggle Section -->
+            <button id="theme-toggle-btn" class="w-8 h-8 flex items-center justify-center rounded-xl text-slate-700 dark:text-slate-200 hover:text-brand-700 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-[#081226] transition-all focus:outline-none cursor-pointer" title="Toggle Theme (Dark / Light)">
+              <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+              <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+            </button>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" class="lg:hidden w-9 h-9 flex items-center justify-center rounded-xl border border-slate-200 dark:border-brand-900/60 bg-white dark:bg-[#0c162c] text-slate-700 dark:text-slate-200">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu (About | Certifications | Labs & Projects | Experience & Education | Contact) -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200/80 dark:border-brand-950/80 bg-white/95 dark:bg-[#081224]/95 backdrop-blur-xl px-4 pt-3 pb-6 space-y-2">
+      <a href="#about" data-page="about" onclick="window.portfolioApp.navigateTo('about', event)" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200" data-i18n="nav_about">About</a>
+      <a href="#certifications" data-page="certifications" onclick="window.portfolioApp.navigateTo('certifications', event)" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200" data-i18n="nav_certifications">Certifications</a>
+      <a href="#projects" data-page="projects" onclick="window.portfolioApp.navigateTo('projects', event)" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200" data-i18n="nav_projects">Labs &amp; Projects</a>
+      <a href="#experience" data-page="experience" onclick="window.portfolioApp.navigateTo('experience', event)" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200" data-i18n="nav_exp_edu">Experience &amp; Education</a>
+      <a href="#contact" data-page="contact" onclick="window.portfolioApp.navigateTo('contact', event)" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200" data-i18n="nav_contact">Contact</a>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER (STANDALONE PAGES) ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10 min-h-[75vh]">
+
+    <!-- ==================== PAGE 1: ABOUT (EDITORIAL 2-COLUMN) ==================== -->
+    <section id="about" class="page-view active pt-2 sm:pt-6 relative">
+      <a id="home" class="absolute -top-28 pointer-events-none" aria-hidden="true"></a>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        
+        <!-- LEFT COLUMN: Clean Portrait Frame -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-start order-1 hero-reveal-photo">
+          <div class="w-full max-w-[320px] sm:max-w-[340px]">
+            <!-- Clean Portrait Card (No Tilt / No Glare / No Glow) -->
+            <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#0b162c] border border-slate-200/90 dark:border-brand-900/80 shadow-md">
+              <!-- Portrait Photo -->
+              <img id="profile-img" src="profile.png" alt="Suthida Sunthonrak" class="w-full h-full object-cover object-[center_18%]">
+            </div>
+            <!-- Hidden file input preserved for programmatic testing -->
+            <input type="file" id="profile-file-input" accept="image/*" class="hidden">
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Editorial Headline, 3-Paragraph Story, Badges, CTAs -->
+        <div class="lg:col-span-7 space-y-6 text-left order-2">
+          
+          <!-- Micro-label & Status -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xs uppercase tracking-[0.25em] text-slate-400 dark:text-slate-500 font-bold block" data-i18n="hero_about_tag">ABOUT</span>
+              <button id="about-quick-edit-btn" onclick="window.portfolioApp.openQuickEditProfileModal()" class="superadmin-control hidden px-2.5 py-0.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[11px] font-bold items-center gap-1 transition-all cursor-pointer shadow-xs" title="Super Admin: แก้ไขข้อมูลหน้านี้">
+                <i data-lucide="edit-3" class="w-3 h-3"></i>
+                <span>Edit This Page ⚡</span>
+              </button>
+            </div>
+            
+            <!-- Availability indicator -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-300/50 dark:border-emerald-700/40 shadow-xs">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span id="hero-status-text" data-i18n="hero_status">นักศึกษา ICT พร้อมสำหรับฝึกงาน / ทำงานด้าน Network Engineer</span>
+            </div>
+          </div>
+
+          <!-- Editorial Headline & Identity -->
+          <div class="space-y-2">
+            <h1 id="hero-headline" class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-slate-900 dark:text-white leading-[1.18] tracking-tight" data-i18n="hero_headline">
+              ออกแบบระบบเครือข่ายเพื่อ <em class="editorial-italic font-normal text-brand-600 dark:text-brand-400">เสถียรภาพ</em> และความปลอดภัยที่ยั่งยืน
+            </h1>
+
+            <!-- Name & Role line with terminal cursor -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 font-mono text-sm sm:text-base text-slate-700 dark:text-slate-300">
+              <span class="font-bold text-slate-900 dark:text-white font-sans text-base sm:text-lg" id="hero-name">สุธิดา สุนทรรักษ์</span>
+              <span class="text-slate-400 dark:text-slate-600">/</span>
+              <span class="text-brand-700 dark:text-brand-400 font-semibold" id="hero-role">Network &amp; Cloud Infrastructure Engineer</span>
+              <span id="terminal-cursor" class="terminal-cursor inline-block w-[5px] sm:w-[6px] h-[16px] sm:h-[18px] bg-brand-700 dark:bg-brand-500 align-middle animate-terminal-blink" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <!-- 3-Paragraph Narrative Storytelling -->
+          <div class="space-y-3.5 text-slate-600 dark:text-slate-300 text-sm sm:text-[15px] leading-relaxed font-normal">
+            <p id="hero-bio-p1" data-i18n="hero_bio_p1">
+              ผู้หลงใหลในเทคโนโลยีเครือข่ายที่เรียนรู้ลึกซึ้งยิ่งกว่าในตำรา มุ่งเน้นการลงมือปฏิบัติจริงผ่าน <strong class="font-semibold text-slate-900 dark:text-white underline decoration-brand-500/50 underline-offset-4">Hands-on Labs</strong> เพื่อสร้างความเข้าใจที่ถ่องแท้ใน <strong class="font-semibold text-brand-700 dark:text-brand-400">โครงสร้างเครือข่ายระดับองค์กร (Enterprise Network Architectures)</strong> ตั้งแต่ระบบดั้งเดิม (<strong class="font-semibold text-brand-700 dark:text-brand-400">OSPF, BGP, VLANs</strong>) ไปจนถึงการเขียนสคริปต์อัตโนมัติ (<strong class="font-semibold text-brand-700 dark:text-brand-400">Python, Ansible</strong>)
+            </p>
+            <p id="hero-bio-p2" data-i18n="hero_bio_p2">
+              สั่งสมทักษะผ่านการจำลองระบบเครือข่ายบน <strong class="font-semibold text-slate-900 dark:text-white">GNS3, EVE-NG, และ Cisco Packet Tracer</strong> ควบคู่กับการทดลองบนระบบเสมือนจริง <strong class="font-semibold text-slate-900 dark:text-white">Proxmox VE</strong> ติดตั้ง <strong class="font-semibold text-brand-700 dark:text-brand-400">pfSense Firewall</strong>, <strong class="font-semibold text-brand-700 dark:text-brand-400">WireGuard VPN</strong> และระบบมอนิเตอร์ <strong class="font-semibold text-slate-900 dark:text-white">Zabbix</strong> มีความเชื่อมั่นว่าโครงสร้างเครือข่ายที่ดีต้องทำงานได้อย่างราบรื่น เงียบสงบ และพร้อมรองรับการเติบโตอย่างมั่นคง
+            </p>
+            <p id="hero-bio-p3" data-i18n="hero_bio_p3">
+              มีเป้าหมายหลักในการร่วมงานกับทีมวิศวกรรมที่มีความท้าทาย เพื่อนำองค์ความรู้มาออกแบบและดูแลระบบโครงสร้างพื้นฐานที่มีเสถียรภาพและปลอดภัยสูง ขับเคลื่อนงานโอเปอเรชันด้วย <strong class="font-semibold text-brand-700 dark:text-brand-400">NetDevOps</strong> พร้อมทั้งเรียนรู้และก้าวทันเทคโนโลยีใหม่ๆ ของ <strong class="font-semibold text-brand-700 dark:text-brand-400">Cisco</strong> อย่างไม่หยุดยั้ง
+            </p>
+          </div>
+
+          <!-- PRIMARY CALL TO ACTION (CTA) BUTTONS - Front and Center Immediately Below Bio and Before Certifications -->
+          <div class="hero-reveal-actions flex flex-wrap items-center gap-3 pt-2">
+            <button id="download-cv-btn" class="btn-cta-shimmer relative overflow-hidden px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-600 text-white font-bold text-sm shadow-md shadow-brand-700/25 hover:scale-[1.02] active:scale-[0.99] transition-all flex items-center gap-2 group cursor-pointer">
+              <span class="btn-shimmer-beam"></span>
+              <i data-lucide="download" class="w-4 h-4 relative z-10 transition-transform group-hover:-translate-y-0.5"></i>
+              <span data-i18n="btn_resume" class="relative z-10">ดาวน์โหลด Resume (PDF)</span>
+            </button>
+            <a href="#projects" onclick="window.portfolioApp.navigateTo('projects', event)" class="px-5 py-3 rounded-xl border border-brand-300 dark:border-brand-800 bg-brand-50/70 dark:bg-brand-950/40 hover:bg-brand-100 dark:hover:bg-brand-900/60 text-brand-800 dark:text-brand-300 font-semibold text-sm transition-all flex items-center gap-2 shadow-xs group">
+              <i data-lucide="network" class="w-4 h-4 text-brand-600 dark:text-brand-400 group-hover:scale-110 transition-transform"></i>
+              <span data-i18n="btn_view_labs">ดูโครงสร้างแล็บ &amp; ผลงาน</span>
+            </a>
+            <a href="#certifications" onclick="window.portfolioApp.navigateTo('certifications', event)" class="px-5 py-3 rounded-xl border border-brand-300 dark:border-brand-800 bg-brand-50/70 dark:bg-brand-950/40 hover:bg-brand-100 dark:hover:bg-brand-900/60 text-brand-800 dark:text-brand-300 font-semibold text-sm transition-all flex items-center gap-2 shadow-xs group">
+              <i data-lucide="award" class="w-4 h-4 text-brand-600 dark:text-brand-400 group-hover:scale-110 transition-transform"></i>
+              <span data-i18n="nav_certifications">ดูใบรับรอง (Certifications)</span>
+            </a>
+            <a href="#contact" onclick="window.portfolioApp.navigateTo('contact', event)" class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700/70 bg-white/90 dark:bg-[#0b162c]/90 hover:bg-slate-50 dark:hover:bg-[#122040] text-slate-800 dark:text-slate-200 font-semibold text-sm transition-all flex items-center gap-2 shadow-xs">
+              <i data-lucide="mail" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+              <span data-i18n="btn_contact_me">ติดต่อฉัน</span>
+            </a>
+          </div>
+
+          <!-- Visual Digital Badges Bar (Credly-Style Visual Emblems) - Hidden for now as requested -->
+          <div id="hero-badges-section" class="hidden space-y-2 pt-1 hero-reveal-cert-strip" style="display: none;">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider">
+              <span class="flex items-center gap-1.5 text-brand-700 dark:text-brand-400">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span data-i18n="hero_certs_label">Digital Accreditations:</span>
+              </span>
+              <span class="hidden sm:inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-sans normal-case font-semibold">
+                <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+                <span>Credly Verified Badges</span>
+              </span>
+            </div>
+
+            <div id="hero-badges-container" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <!-- Badge 1: Cisco CCNA -->
+              <a href="#certifications" onclick="window.portfolioApp.navigateTo('certifications', event)" class="group/b1 flex items-center gap-2.5 p-2 rounded-2xl bg-white/90 dark:bg-[#0b162c]/90 border border-brand-200/80 dark:border-brand-900/60 shadow-xs hover:border-brand-400 dark:hover:border-brand-500 hover:shadow-md hover:shadow-brand-500/10 hover:-translate-y-0.5 transition-all">
+                <svg class="w-10 h-10 shrink-0 drop-shadow-sm group-hover/b1:scale-105 transition-transform" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="50,4 92,27 92,73 50,96 8,73 8,27" fill="#002b49" stroke="#00bceb" stroke-width="3"/>
+                  <polygon points="50,10 86,30 86,70 50,90 14,70 14,30" fill="#001a2e" stroke="#049fd9" stroke-width="1.2"/>
+                  <rect x="26" y="42" width="4" height="12" rx="2" fill="#00bceb"/>
+                  <rect x="34" y="34" width="4" height="20" rx="2" fill="#00bceb"/>
+                  <rect x="42" y="28" width="4" height="26" rx="2" fill="#00bceb"/>
+                  <rect x="50" y="24" width="4" height="30" rx="2" fill="#38bdf8"/>
+                  <rect x="58" y="28" width="4" height="26" rx="2" fill="#00bceb"/>
+                  <rect x="66" y="34" width="4" height="20" rx="2" fill="#00bceb"/>
+                  <rect x="74" y="42" width="4" height="12" rx="2" fill="#00bceb"/>
+                  <rect x="20" y="58" width="60" height="18" rx="4" fill="#049fd9"/>
+                  <text x="50" y="71" text-anchor="middle" font-family="'Fira Code', monospace" font-size="11" font-weight="bold" fill="#ffffff" letter-spacing="1">CCNA</text>
+                  <text x="50" y="84" text-anchor="middle" font-family="sans-serif" font-size="6" font-weight="600" fill="#bae6fd">CISCO CERTIFIED</text>
+                </svg>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-900 dark:text-white truncate group-hover/b1:text-brand-600 dark:group-hover/b1:text-brand-400 transition-colors">Cisco CCNA</div>
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono">200-301</div>
+                </div>
+              </a>
+
+              <!-- Badge 2: CompTIA Security+ -->
+              <a href="#certifications" onclick="window.portfolioApp.navigateTo('certifications', event)" class="group/b2 flex items-center gap-2.5 p-2 rounded-2xl bg-white/90 dark:bg-[#0b162c]/90 border border-brand-200/80 dark:border-brand-900/60 shadow-xs hover:border-red-400 dark:hover:border-red-500 hover:shadow-md hover:shadow-red-500/10 hover:-translate-y-0.5 transition-all">
+                <svg class="w-10 h-10 shrink-0 drop-shadow-sm group-hover/b2:scale-105 transition-transform" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="50,4 92,27 92,73 50,96 8,73 8,27" fill="#1e1e24" stroke="#c8102e" stroke-width="3"/>
+                  <polygon points="50,10 86,30 86,70 50,90 14,70 14,30" fill="#2b0a10" stroke="#ff4d6d" stroke-width="1.2"/>
+                  <path d="M50 22 L68 30 V48 C68 60 50 68 50 68 C50 68 32 60 32 48 V30 Z" fill="#c8102e"/>
+                  <rect x="44" y="40" width="12" height="10" rx="2" fill="#ffffff"/>
+                  <path d="M46 40 V36 C46 33.8 47.8 32 50 32 C52.2 32 54 33.8 54 36 V40" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+                  <rect x="16" y="58" width="68" height="18" rx="4" fill="#c8102e"/>
+                  <text x="50" y="71" text-anchor="middle" font-family="'Fira Code', monospace" font-size="9.5" font-weight="bold" fill="#ffffff" letter-spacing="0.5">SECURITY+</text>
+                  <text x="50" y="84" text-anchor="middle" font-family="sans-serif" font-size="6" font-weight="bold" fill="#ffb3c1">CompTIA CE</text>
+                </svg>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-900 dark:text-white truncate group-hover/b2:text-red-500 transition-colors">Security+</div>
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono">SY0-701</div>
+                </div>
+              </a>
+
+              <!-- Badge 3: CompTIA Network+ -->
+              <a href="#certifications" onclick="window.portfolioApp.navigateTo('certifications', event)" class="group/b3 flex items-center gap-2.5 p-2 rounded-2xl bg-white/90 dark:bg-[#0b162c]/90 border border-brand-200/80 dark:border-brand-900/60 shadow-xs hover:border-sky-400 dark:hover:border-sky-500 hover:shadow-md hover:shadow-sky-500/10 hover:-translate-y-0.5 transition-all">
+                <svg class="w-10 h-10 shrink-0 drop-shadow-sm group-hover/b3:scale-105 transition-transform" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="50,4 92,27 92,73 50,96 8,73 8,27" fill="#101c2a" stroke="#005696" stroke-width="3"/>
+                  <polygon points="50,10 86,30 86,70 50,90 14,70 14,30" fill="#0b1724" stroke="#0077c8" stroke-width="1.2"/>
+                  <line x1="50" y1="36" x2="35" y2="48" stroke="#00bceb" stroke-width="2.5"/>
+                  <line x1="50" y1="36" x2="65" y2="48" stroke="#00bceb" stroke-width="2.5"/>
+                  <line x1="35" y1="48" x2="65" y2="48" stroke="#00bceb" stroke-width="2"/>
+                  <circle cx="50" cy="34" r="5" fill="#ffffff" stroke="#0077c8" stroke-width="2"/>
+                  <circle cx="33" cy="48" r="4.5" fill="#38bdf8" stroke="#005696" stroke-width="1.5"/>
+                  <circle cx="67" cy="48" r="4.5" fill="#38bdf8" stroke="#005696" stroke-width="1.5"/>
+                  <rect x="17" y="58" width="66" height="18" rx="4" fill="#005696"/>
+                  <text x="50" y="71" text-anchor="middle" font-family="'Fira Code', monospace" font-size="9.5" font-weight="bold" fill="#ffffff" letter-spacing="0.5">NETWORK+</text>
+                  <text x="50" y="84" text-anchor="middle" font-family="sans-serif" font-size="6" font-weight="bold" fill="#bae6fd">CompTIA CE</text>
+                </svg>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-900 dark:text-white truncate group-hover/b3:text-sky-500 transition-colors">Network+</div>
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono">N10-008</div>
+                </div>
+              </a>
+
+              <!-- Badge 4: AWS Solutions Architect -->
+              <a href="#certifications" onclick="window.portfolioApp.navigateTo('certifications', event)" class="group/b4 flex items-center gap-2.5 p-2 rounded-2xl bg-white/90 dark:bg-[#0b162c]/90 border border-brand-200/80 dark:border-brand-900/60 shadow-xs hover:border-amber-400 dark:hover:border-amber-500 hover:shadow-md hover:shadow-amber-500/10 hover:-translate-y-0.5 transition-all">
+                <svg class="w-10 h-10 shrink-0 drop-shadow-sm group-hover/b4:scale-105 transition-transform" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="50,4 92,27 92,73 50,96 8,73 8,27" fill="#1b2432" stroke="#ff9900" stroke-width="3"/>
+                  <polygon points="50,10 86,30 86,70 50,90 14,70 14,30" fill="#131924" stroke="#ffac33" stroke-width="1.2"/>
+                  <path d="M50 24 L68 33 V51 L50 60 L32 51 V33 Z" fill="none" stroke="#ff9900" stroke-width="2"/>
+                  <path d="M50 24 V60 M32 33 L50 42 L68 33" stroke="#ff9900" stroke-width="1.8"/>
+                  <circle cx="50" cy="42" r="3.5" fill="#ffffff"/>
+                  <rect x="18" y="58" width="64" height="18" rx="4" fill="#ff9900"/>
+                  <text x="50" y="71" text-anchor="middle" font-family="'Fira Code', monospace" font-size="9" font-weight="bold" fill="#111827" letter-spacing="0.5">AWS SAA</text>
+                  <text x="50" y="84" text-anchor="middle" font-family="sans-serif" font-size="6" font-weight="bold" fill="#fed7aa">SOLUTIONS ARCH</text>
+                </svg>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-900 dark:text-white truncate group-hover/b4:text-amber-500 transition-colors">AWS SAA</div>
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono">SAA-C03</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Highlights & GPAX Grid - Hidden for now as requested -->
+          <div id="hero-metrics-section" class="hidden grid-cols-1 sm:grid-cols-3 gap-3 pt-1 hero-reveal-metrics" style="display: none;">
+            <div class="glass-panel p-4 rounded-2xl hero-metric-card cursor-pointer group/gpa" style="--stagger: 0" id="gpa-card" title="Click to replay count-up">
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium" data-i18n="label_gpax">เกรดเฉลี่ยสะสม (GPAX)</div>
+              <div class="text-2xl font-bold text-brand-700 dark:text-brand-400 mt-0.5">
+                <span id="gpa-counter" class="tabular-nums font-extrabold">0.00</span> / 4.00
+              </div>
+              <div id="hero-gpax-honors-container" class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
+                <i data-lucide="award" class="w-3 h-3 inline"></i>
+                <span id="hero-gpax-honors" data-i18n="badge_honors">เกียรตินิยมอันดับ 1</span>
+              </div>
+            </div>
+            <div class="glass-panel p-4 rounded-2xl hero-metric-card" style="--stagger: 1">
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium" data-i18n="label_core_cert">ใบรับรองหลัก (Core Cert)</div>
+              <div class="text-base font-bold text-slate-900 dark:text-white mt-0.5 flex items-center gap-1">
+                <span id="hero-core-cert-title">Cisco CCNA</span>
+                <i data-lucide="badge-check" class="w-4 h-4 text-emerald-500 inline"></i>
+              </div>
+              <div id="hero-core-cert-desc" class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="badge_ccna_desc">Routing, Switching &amp; IP Services</div>
+            </div>
+            <div id="hero-topologies-card" class="glass-panel p-4 rounded-2xl hero-metric-card" style="--stagger: 2">
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium" data-i18n="label_topologies">โครงสร้างระบบแล็บ</div>
+              <div class="text-base font-bold text-slate-900 dark:text-white mt-0.5">
+                <span id="hero-topologies-count" class="text-brand-700 dark:text-brand-400 font-extrabold text-xl">50+</span> Topologies
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="badge_lab_desc">GNS3, EVE-NG &amp; Packet Tracer</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Page 1 Bottom Pagination Action -->
+      <div class="mt-12 pt-6 border-t border-slate-200/90 dark:border-brand-900/60 flex justify-end">
+        <a href="#certifications" onclick="window.portfolioApp.navigateTo('certifications', event)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b162c] hover:bg-brand-50 dark:hover:bg-brand-950/60 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-brand-900/60 shadow-xs transition-all group">
+          <span>Explore Certifications</span>
+          <span class="text-brand-600 dark:text-brand-400 group-hover:translate-x-1 transition-transform font-bold">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: TRAINING & CERTIFICATIONS (PDF CRUD) ==================== -->
+    <section id="certifications" class="page-view hidden space-y-8 pt-2 sm:pt-4">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 text-brand-700 dark:text-brand-400 text-xs font-bold uppercase tracking-widest">
+            <i data-lucide="file-check-2" class="w-4 h-4"></i>
+            <span data-i18n="sec_certs_tag">Certifications &amp; Training</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white" data-i18n="sec_certs_title">
+            Certifications
+          </h2>
+          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base font-normal" data-i18n="sec_certs_sub">
+            ใบรับรองมาตรฐานวิชาชีพด้าน Network &amp; Security ระดับสากล พร้อมเปิดดูเอกสาร PDF Preview และตรวจสอบสิทธิ์
+          </p>
+        </div>
+        <div class="superadmin-control hidden flex items-center gap-2 shrink-0">
+          <a href="/admin#tab-certificates" target="_blank" class="px-3.5 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs" title="Manage Certifications in Admin Console">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+            <span>Edit / Add Cert ⚡</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Dynamic Certifications Container Grid: Horizontal Row of Four -->
+      <div id="certificates-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Javascript renders certificate cards dynamically here -->
+      </div>
+
+      <!-- Certifications Empty State -->
+      <div id="certificates-empty-state" class="hidden text-center py-16 glass-panel rounded-3xl">
+        <i data-lucide="award" class="w-12 h-12 mx-auto text-slate-400 mb-3"></i>
+        <h4 class="text-base font-bold text-slate-800 dark:text-slate-200" data-i18n="certs_empty_title">ยังไม่มีรายการใบรับรองในขณะนี้</h4>
+        <p class="text-xs text-slate-500 mt-1 font-normal" data-i18n="certs_empty_sub">อยู่ระหว่างการอัปเดตข้อมูลและเอกสารใบรับรองมาตรฐานวิชาชีพ</p>
+      </div>
+
+      <!-- Certifications Bottom Pagination Action -->
+      <div class="pt-10 flex items-center justify-between border-t border-slate-200 dark:border-brand-950/80">
+        <a href="#about" onclick="window.portfolioApp.navigateTo('about', event)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b162c] hover:bg-brand-50 dark:hover:bg-brand-950/60 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-brand-900/60 shadow-xs transition-all group">
+          <span class="text-brand-600 dark:text-brand-400 group-hover:-translate-x-1 transition-transform font-bold">←</span>
+          <span>About Suthida</span>
+        </a>
+        <a href="#projects" onclick="window.portfolioApp.navigateTo('projects', event)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b162c] hover:bg-brand-50 dark:hover:bg-brand-950/60 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-brand-900/60 shadow-xs transition-all group">
+          <span>Labs &amp; Projects</span>
+          <span class="text-brand-600 dark:text-brand-400 group-hover:translate-x-1 transition-transform font-bold">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: LABS & PROJECTS (DYNAMIC GRID & CRUD) ==================== -->
+    <section id="projects" class="page-view hidden space-y-8 pt-2 sm:pt-4">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 text-brand-700 dark:text-brand-400 text-xs font-bold uppercase tracking-widest">
+            <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+            <span data-i18n="sec_projects_tag">Network Engineering Showcase</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white" data-i18n="sec_projects_title">
+            Labs &amp; Projects
+          </h2>
+          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base font-normal" data-i18n="sec_projects_sub">
+            ผลงานออกแบบโครงสร้างเครือข่ายจริง, ระบบอัตโนมัติด้วยสคริปต์, โฮมแล็บเสมือนจริง และระบบมอนิเตอร์ รองรับการกรองตามหมวดหมู่
+          </p>
+        </div>
+        <div class="superadmin-control hidden flex items-center gap-2 shrink-0">
+          <a href="/admin#tab-projects" target="_blank" class="px-3.5 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs" title="Manage Projects in Admin Console">
+            <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+            <span>Edit / Add Project ⚡</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-brand-950/80 pb-4">
+        <button class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-brand-700 text-white shadow-xs" data-category="all">
+          <span data-i18n="filter_all">ทั้งหมด</span>
+        </button>
+        <button class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-[#0c162c] text-slate-600 dark:text-slate-300 hover:text-brand-700 border border-slate-200 dark:border-brand-900/60" data-category="infrastructure">
+          <span data-i18n="filter_infra">Campus &amp; Routing</span>
+        </button>
+        <button class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-[#0c162c] text-slate-600 dark:text-slate-300 hover:text-brand-700 border border-slate-200 dark:border-brand-900/60" data-category="automation">
+          <span data-i18n="filter_automation">Network Automation</span>
+        </button>
+        <button class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-[#0c162c] text-slate-600 dark:text-slate-300 hover:text-brand-700 border border-slate-200 dark:border-brand-900/60" data-category="homelab">
+          <span data-i18n="filter_homelab">Homelab &amp; Security</span>
+        </button>
+        <button class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-[#0c162c] text-slate-600 dark:text-slate-300 hover:text-brand-700 border border-slate-200 dark:border-brand-900/60" data-category="monitoring">
+          <span data-i18n="filter_monitoring">Monitoring &amp; Telemetry</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Projects Container Grid: Horizontal Row of Four -->
+      <div id="projects-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Javascript renders project cards dynamically here -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="projects-empty-state" class="hidden text-center py-16 glass-panel rounded-3xl">
+        <i data-lucide="inbox" class="w-12 h-12 mx-auto text-slate-400 mb-3"></i>
+        <h4 class="text-base font-bold text-slate-800 dark:text-slate-200" data-i18n="projects_empty_title">ไม่พบรายการผลงานในหมวดหมู่นี้</h4>
+        <p class="text-xs text-slate-500 mt-1 font-normal" data-i18n="projects_empty_sub">กรุณาเลือกหมวดหมู่อื่นเพื่อดูผลงานด้านเครือข่าย</p>
+      </div>
+
+      <!-- Projects Bottom Pagination Action -->
+      <div class="pt-10 flex items-center justify-between border-t border-slate-200 dark:border-brand-950/80">
+        <a href="#certifications" onclick="window.portfolioApp.navigateTo('certifications', event)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b162c] hover:bg-brand-50 dark:hover:bg-brand-950/60 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-brand-900/60 shadow-xs transition-all group">
+          <span class="text-brand-600 dark:text-brand-400 group-hover:-translate-x-1 transition-transform font-bold">←</span>
+          <span>Certifications</span>
+        </a>
+        <a href="#experience" onclick="window.portfolioApp.navigateTo('experience', event)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b162c] hover:bg-brand-50 dark:hover:bg-brand-950/60 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-brand-900/60 shadow-xs transition-all group">
+          <span>Experience &amp; Education</span>
+          <span class="text-brand-600 dark:text-brand-400 group-hover:translate-x-1 transition-transform font-bold">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: EXPERIENCE & EDUCATION ==================== -->
+    <section id="experience" class="page-view hidden space-y-16 pt-2 sm:pt-4">
+      
+      <!-- Sub-section 4A: Technical Skills -->
+      <div id="skills" class="space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <div class="inline-flex items-center gap-1.5 text-brand-700 dark:text-brand-400 text-xs font-bold uppercase tracking-widest">
+            <i data-lucide="network" class="w-4 h-4"></i>
+            <span data-i18n="sec_skills_tag">Technical Expertise</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white" data-i18n="sec_skills_title">
+            ทักษะและความสามารถเฉพาะทาง
+          </h2>
+          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base font-normal" data-i18n="sec_skills_sub">
+            ครอบคลุมทั้งโปรโตคอลเครือข่ายระดับองค์กร, อุปกรณ์ฮาร์ดแวร์ชั้นนำ, การทำ Network Automation และระบบมอนิเตอร์ระดับมืออาชีพ
+          </p>
+        </div>
+
+        <!-- Dynamic Technical Skills Container Grid -->
+        <div id="skills-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Javascript renders skills cards dynamically here -->
+        </div>
+    </div>
+
+    <!-- Sub-section 4B: Experience & Education Timeline -->
+    <div class="space-y-12">
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <div class="inline-flex items-center gap-1.5 text-brand-700 dark:text-brand-400 text-xs font-bold uppercase tracking-widest">
+          <i data-lucide="briefcase" class="w-4 h-4"></i>
+          <span data-i18n="sec_exp_edu_tag">Career &amp; Education</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white" data-i18n="sec_exp_edu_title">
+          Experience &amp; Education
+        </h2>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base font-normal" data-i18n="sec_exp_edu_sub">
+          เส้นทางประสบการณ์จากการฝึกงานจริงและประวัติการศึกษาด้าน ICT
+        </p>
+        <div class="superadmin-control hidden pt-2 flex items-center justify-center">
+          <a href="/admin#tab-experience" target="_blank" class="px-3.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-bold inline-flex items-center gap-1.5 transition-all shadow-xs" title="Manage Career & Education in Admin Console">
+            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+            <span>Edit Career &amp; Education ⚡</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Part A: Work Experience Timeline -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-center gap-3">
+          <span class="h-px w-10 bg-gradient-to-r from-transparent to-brand-300 dark:to-brand-800"></span>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-700 dark:text-brand-400 px-3 py-1 rounded-full bg-brand-50/80 dark:bg-brand-950/60 border border-brand-200/60 dark:border-brand-900/40" data-i18n="sec_exp_title">ประสบการณ์ทำงาน</span>
+          <span class="h-px w-10 bg-gradient-to-l from-transparent to-brand-300 dark:to-brand-800"></span>
+        </div>
+
+        <!-- Timeline Structure -->
+        <div id="experience-timeline-container" class="relative max-w-3xl mx-auto pl-6 sm:pl-10 space-y-12 before:absolute before:left-2 sm:before:left-3.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-brand-700 before:via-brand-500 before:to-brand-900">
+          <!-- Javascript renders experience timeline items dynamically here -->
+        </div>
+      </div>
+
+      <!-- Part B: Education & Academic Background -->
+      <div id="education" class="scroll-mt-28 space-y-6 pt-8 border-t border-slate-200/80 dark:border-brand-950/80">
+        <div class="flex items-center justify-center gap-3">
+          <span class="h-px w-10 bg-gradient-to-r from-transparent to-brand-300 dark:to-brand-800"></span>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-700 dark:text-brand-400 px-3 py-1 rounded-full bg-brand-50/80 dark:bg-brand-950/60 border border-brand-200/60 dark:border-brand-900/40" data-i18n="sec_edu_title">ประวัติการศึกษา</span>
+          <span class="h-px w-10 bg-gradient-to-l from-transparent to-brand-300 dark:to-brand-800"></span>
+        </div>
+
+        <p class="text-center text-slate-600 dark:text-slate-400 text-sm max-w-xl mx-auto font-normal" data-i18n="sec_edu_sub">
+          รากฐานความรู้ด้านเทคโนโลยีสารสนเทศและการสื่อสาร (ICT) วิศวกรรมซอฟต์แวร์ และโครงสร้างพื้นฐานดิจิทัล
+        </p>
+
+        <!-- Education Cards Grid -->
+      <div id="education-cards-container" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- Main Degree Card -->
+        <div class="md:col-span-8 glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden group hover:border-brand-300 dark:hover:border-brand-700 transition-all">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-brand-950/60">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-lg text-xs font-bold bg-brand-50 text-brand-700 dark:bg-brand-950/90 dark:text-brand-300 mb-2" data-i18n="edu_degree_type">ปริญญาตรี (วท.บ.)</span>
+              <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white" data-i18n="edu_degree_title">
+                สาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT)
+              </h3>
+              <p class="text-slate-600 dark:text-slate-400 font-medium text-sm mt-1" data-i18n="edu_university">
+                Faculty of Information and Communication Technology
+              </p>
+            </div>
+            <div class="text-left sm:text-right">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block" data-i18n="edu_period">2023 - ปัจจุบัน (ปี 4)</span>
+              <div class="inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 text-xs font-bold border border-brand-200 dark:border-brand-800/80">
+                <span>GPAX: 3.82</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coursework / Highlights -->
+          <div class="pt-6 space-y-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="edu_key_courses_title">
+              วิชาเรียนสำคัญ (Key Coursework)
+            </h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0c162c] text-xs font-medium text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-brand-900/40">Computer Networks &amp; Routing Protocols</span>
+              <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0c162c] text-xs font-medium text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-brand-900/40">Network Security &amp; Firewalls</span>
+              <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0c162c] text-xs font-medium text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-brand-900/40">Cloud Infrastructure &amp; Virtualization</span>
+              <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0c162c] text-xs font-medium text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-brand-900/40">Network Automation with Python</span>
+              <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0c162c] text-xs font-medium text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-brand-900/40">Linux Systems Administration</span>
+              <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0c162c] text-xs font-medium text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-brand-900/40">Data Structures &amp; Algorithms</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Achievements Card -->
+        <div class="md:col-span-4 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950/80 text-brand-700 dark:text-brand-300 flex items-center justify-center mb-4">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2" data-i18n="edu_honors_title">
+              ผลงานและกิจกรรมเด่น
+            </h3>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-700 shrink-0 mt-0.5"></i>
+                <span data-i18n="edu_honor_1">ได้รับทุนการศึกษาผู้มีผลการเรียนดีเด่น 3 ปีซ้อน</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-700 shrink-0 mt-0.5"></i>
+                <span data-i18n="edu_honor_2">กรรมการฝ่ายเทคโนโลยี ชุมนุมคอมพิวเตอร์และนวัตกรรม</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-700 shrink-0 mt-0.5"></i>
+                <span data-i18n="edu_honor_3">รางวัลรองชนะเลิศอันดับ 1 การแข่งขัน ICT Hackathon ระดับมหาวิทยาลัย</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-brand-50/70 dark:bg-brand-950/40 border border-brand-100 dark:border-brand-900/40">
+            <span class="text-xs font-semibold text-brand-700 dark:text-brand-300" data-i18n="edu_motto">
+              "มุ่งมั่นใช้องค์ความรู้ด้าน ICT สร้างสรรค์โซลูชันที่ขับเคลื่อนองค์กรและผู้ใช้งานได้อย่างแท้จริง"
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Experience & Education Bottom Pagination Action -->
+    <div class="pt-10 flex items-center justify-between border-t border-slate-200 dark:border-brand-950/80">
+      <a href="#projects" onclick="window.portfolioApp.navigateTo('projects', event)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b162c] hover:bg-brand-50 dark:hover:bg-brand-950/60 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-brand-900/60 shadow-xs transition-all group">
+        <span class="text-brand-600 dark:text-brand-400 group-hover:-translate-x-1 transition-transform font-bold">←</span>
+        <span>Labs &amp; Projects</span>
+      </a>
+      <a href="#contact" onclick="window.portfolioApp.navigateTo('contact', event)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b162c] hover:bg-brand-50 dark:hover:bg-brand-950/60 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-brand-900/60 shadow-xs transition-all group">
+        <span>Contact</span>
+        <span class="text-brand-600 dark:text-brand-400 group-hover:translate-x-1 transition-transform font-bold">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 5: CONTACT ==================== -->
+  <section id="contact" class="page-view hidden space-y-8 pt-2 sm:pt-4">
+      <div class="glass-panel rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+        <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-brand-700/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          
+          <!-- Left Column: Editorial Narrative & Metadata -->
+          <div class="lg:col-span-6 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <span class="text-xs uppercase tracking-widest text-slate-400 dark:text-slate-500 font-bold block" data-i18n="contact_tag">CONTACT</span>
+              <h2 class="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-slate-900 dark:text-white leading-[1.18]" data-i18n="contact_title">
+                ร่วมสร้างโครงสร้างพื้นฐานที่เสถียรและปลอดภัยไปด้วยกัน
+              </h2>
+              <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed font-normal pt-1" data-i18n="contact_sub">
+                เทคโนโลยีเครือข่ายมีการพัฒนาอย่างไม่หยุดยั้ง เช่นเดียวกับความมุ่งมั่นในการเรียนรู้ หากคุณกำลังมองหา Network Engineer ที่มีรากฐานความรู้ที่แข็งแกร่งและพร้อมยกระดับระบบด้วย Automation มาร่วมสร้างโครงสร้างพื้นฐานที่มีความเสถียรและปลอดภัยไปด้วยกัน ยินดีที่จะพูดคุยและแลกเปลี่ยนข้อมูลเพิ่มเติมค่ะ
+              </p>
+            </div>
+
+            <!-- Subtle Horizontal Divider -->
+            <div class="border-t border-slate-200 dark:border-brand-900/60 my-2"></div>
+
+            <!-- Metadata Rows (Micro-labels + values) -->
+            <div class="space-y-4">
+              <div>
+                <div class="text-[11px] font-bold tracking-widest text-slate-400 dark:text-slate-500 uppercase mb-0.5" data-i18n="contact_email_label">EMAIL</div>
+                <a id="contact-email-link" href="mailto:suthida.sunthonrak@gmail.com" class="text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                  suthida.sunthonrak@gmail.com
+                </a>
+              </div>
+
+              <div>
+                <div class="text-[11px] font-bold tracking-widest text-slate-400 dark:text-slate-500 uppercase mb-0.5" data-i18n="contact_phone_label">PHONE</div>
+                <a id="contact-phone-link" href="tel:0968348058" class="text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                  096-834-8058
+                </a>
+              </div>
+
+              <div>
+                <div class="text-[11px] font-bold tracking-widest text-slate-400 dark:text-slate-500 uppercase mb-0.5" data-i18n="contact_location_label">LOCATION</div>
+                <div id="contact-location-val" class="text-sm font-semibold text-slate-800 dark:text-slate-200" data-i18n="location_val">
+                  กรุงเทพมหานคร, ประเทศไทย
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Links with Arrow -->
+            <div class="flex items-center gap-6 pt-2 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">
+              <a id="contact-github-link" href="https://github.com/suthida" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors inline-flex items-center gap-1">
+                <span>GitHub</span>
+                <span class="text-xs">↗</span>
+              </a>
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors inline-flex items-center gap-1">
+                <span>LinkedIn</span>
+                <span class="text-xs">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Clean Card Form -->
+          <div class="lg:col-span-6 bg-slate-50/80 dark:bg-[#0b162c] p-6 sm:p-8 rounded-2xl border border-slate-200/80 dark:border-brand-900/60 shadow-xs">
+            <form id="contact-form" class="space-y-4" onsubmit="event.preventDefault(); window.portfolioApp.handleContactSubmit(event);">
+              <!-- Row 1: Name and Email 2-column -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="form_name">Name</label>
+                  <input type="text" id="contact-name" required placeholder="ชื่อ-นามสกุลของคุณ" data-i18n-placeholder="form_name_placeholder" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-brand-900/70 bg-white dark:bg-[#060c18] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/50 transition-all">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="form_email">Email</label>
+                  <input type="email" id="contact-email" required placeholder="you@example.com" data-i18n-placeholder="form_email_placeholder" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-brand-900/70 bg-white dark:bg-[#060c18] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/50 transition-all">
+                </div>
+              </div>
+
+              <!-- Row 2: Inquiry / Project type dropdown -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="form_inquiry_type">Project type</label>
+                <div class="relative">
+                  <select id="contact-inquiry-type" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-brand-900/70 bg-white dark:bg-[#060c18] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/50 transition-all appearance-none cursor-pointer pr-10">
+                    <option value="" disabled selected data-i18n="opt_select_inquiry">เลือกประเภทการติดต่อ...</option>
+                    <option value="job" class="bg-white dark:bg-[#0b162c]" data-i18n="opt_job">โอกาสร่วมงานประจำ / ฝึกงาน (Network Engineer)</option>
+                    <option value="consulting" class="bg-white dark:bg-[#0b162c]" data-i18n="opt_consulting">ปรึกษาด้านระบบเครือข่ายและโครงสร้างพื้นฐาน</option>
+                    <option value="automation" class="bg-white dark:bg-[#0b162c]" data-i18n="opt_automation">ความร่วมมือด้าน Network Automation & Scripting</option>
+                    <option value="general" class="bg-white dark:bg-[#0b162c]" data-i18n="opt_general">พูดคุยแลกเปลี่ยนมุมมองทั่วไป</option>
+                  </select>
+                  <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 dark:text-slate-500">
+                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 3: Message / About the project -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="form_message">About the project</label>
+                <textarea id="contact-message-text" rows="4" required placeholder="รายละเอียดงาน ขอบเขต หรือสิ่งที่ต้องการพูดคุย..." data-i18n-placeholder="form_message_placeholder" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-brand-900/70 bg-white dark:bg-[#060c18] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/50 transition-all resize-none"></textarea>
+              </div>
+
+              <!-- Row 4: Full-width Send Inquiry button -->
+              <button type="submit" id="contact-submit-btn" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-brand-600 dark:hover:bg-brand-500 text-white font-semibold text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 group cursor-pointer">
+                <span data-i18n="form_submit">Send Inquiry →</span>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Contact Bottom Pagination Action -->
+      <div class="pt-6 flex items-center justify-between border-t border-slate-200 dark:border-brand-950/80">
+        <a href="#experience" onclick="window.portfolioApp.navigateTo('experience', event)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b162c] hover:bg-brand-50 dark:hover:bg-brand-950/60 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-brand-900/60 shadow-xs transition-all group">
+          <span class="text-brand-600 dark:text-brand-400 group-hover:-translate-x-1 transition-transform font-bold">←</span>
+          <span>Experience &amp; Education</span>
+        </a>
+        <a href="#about" onclick="window.portfolioApp.navigateTo('about', event)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-50 dark:bg-brand-950/60 hover:bg-brand-100 dark:hover:bg-brand-900/60 text-xs sm:text-sm font-semibold text-brand-700 dark:text-brand-300 border border-brand-200/80 dark:border-brand-800/60 shadow-xs transition-all group">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>Back to About</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-8 pb-8 text-center text-xs text-slate-500 dark:text-slate-400">
+      <p>© 2026 Suthida Sunthonrak. All rights reserved.</p>
+    </footer>
+
+  </main>
+
+  <!-- Full-width End-of-Page Blue Bar (Socket Footer) styled after reference design -->
+  <footer id="site-bottom-bar" class="w-full relative z-30 bg-[#070e1e] border-t border-[#00bceb]/25 shadow-[0_-4px_25px_rgba(0,188,235,0.12)]">
+    <!-- Blue Accent Gradient Line at the very top edge of the bottom bar -->
+    <div class="w-full h-[2px] bg-gradient-to-r from-[#005073] via-[#00bceb] to-[#049fd9]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8 sm:pt-6 sm:pb-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <!-- Left side: Terms & Policies (Consolidated to avoid redundancy) -->
+      <nav class="flex flex-wrap items-center justify-center sm:justify-start gap-6 sm:gap-9 font-normal tracking-wide text-[12px] sm:text-[13px]">
+        <button type="button" onclick="window.portfolioApp.openLegalModal('terms')" class="text-slate-400 hover:text-[#00bceb] transition-colors cursor-pointer" data-i18n="footer_terms">General Terms</button>
+        <button type="button" onclick="window.portfolioApp.openLegalModal('privacy')" class="text-slate-400 hover:text-[#00bceb] transition-colors cursor-pointer" data-i18n="footer_privacy">Privacy Policy</button>
+        <button type="button" onclick="window.portfolioApp.openLegalModal('dpa')" class="text-slate-400 hover:text-[#00bceb] transition-colors cursor-pointer" data-i18n="footer_dpa">DPA</button>
+      </nav>
+
+      <!-- Right side: Clean End-of-Page Indicator -->
+      <div class="flex items-center gap-2 text-[11px] sm:text-xs text-slate-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#00bceb] shadow-[0_0_8px_#00bceb]"></span>
+        <span>Portfolio • Suthida Sunthonrak</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS & POPUPS ==================== -->
+
+  <!-- 1. LEGAL TERMS & PRIVACY MODAL -->
+  <div id="legal-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md modal-backdrop">
+    <div class="modal-content-box bg-white dark:bg-[#0b162c] w-full max-w-2xl max-h-[85vh] rounded-3xl border border-slate-200 dark:border-brand-900/70 shadow-2xl overflow-hidden flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-brand-900/60 flex items-center justify-between bg-slate-50 dark:bg-[#081226]">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-brand-500/10 text-[#00bceb] flex items-center justify-center font-bold">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h4 id="legal-modal-title" class="text-sm font-bold text-slate-900 dark:text-white">Legal & Compliance</h4>
+            <p id="legal-modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Policies & Security Framework</p>
+          </div>
+        </div>
+        <button type="button" onclick="window.portfolioApp.closeLegalModal()" class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer" aria-label="Close modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Tab Navigation (Consolidated into 3 distinct sections) -->
+      <div class="flex items-center gap-1 px-6 pt-3 border-b border-slate-200 dark:border-brand-900/60 bg-slate-50/50 dark:bg-[#081226]/50 overflow-x-auto">
+        <button type="button" onclick="window.portfolioApp.switchLegalTab('terms')" id="legal-tab-terms" class="legal-tab-btn px-3.5 py-2 text-xs font-semibold rounded-t-lg border-b-2 border-[#00bceb] text-[#00bceb] transition-all whitespace-nowrap">
+          General Terms
+        </button>
+        <button type="button" onclick="window.portfolioApp.switchLegalTab('privacy')" id="legal-tab-privacy" class="legal-tab-btn px-3.5 py-2 text-xs font-semibold rounded-t-lg border-b-2 border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-all whitespace-nowrap">
+          Privacy Policy
+        </button>
+        <button type="button" onclick="window.portfolioApp.switchLegalTab('dpa')" id="legal-tab-dpa" class="legal-tab-btn px-3.5 py-2 text-xs font-semibold rounded-t-lg border-b-2 border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-all whitespace-nowrap">
+          DPA
+        </button>
+      </div>
+
+      <!-- Modal Body (Tab Content) -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-4 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+        
+        <!-- Tab 1: General Terms -->
+        <div id="legal-pane-terms" class="legal-pane space-y-3">
+          <h5 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+            <span>ข้อกำหนดทั่วไป / General Terms of Use</span>
+          </h5>
+          <p>
+            เว็บไซต์นี้เป็นแฟ้มสะสมผลงานทางวิชาชีพและวิชาการ (Academic & Professional Portfolio) ของ <strong>นางสาวสุธิดา สุนทรรักษ์ (Suthida Sunthonrak)</strong> นักศึกษาคณะเทคโนโลยีสารสนเทศ สาขาวิชาเทคโนโลยีสารสนเทศ (ICT) มหาวิทยาลัยศรีปทุม
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#071126] border border-slate-200/80 dark:border-brand-900/60 space-y-2">
+            <div class="font-semibold text-slate-800 dark:text-slate-200">1. วัตถุประสงค์การใช้งาน (Permitted Use)</div>
+            <p>เนื้อหาและผลงานระบบเครือข่าย แบบจำลอง Topology และเอกสารโครงงานที่จัดแสดง มีวัตถุประสงค์เพื่อการนำเสนอประวัติ ผลงาน ทักษะ และการพิจารณาคัดเลือกเข้าฝึกงานหรือร่วมงานเท่านั้น</p>
+            <div class="font-semibold text-slate-800 dark:text-slate-200">2. ทรัพย์สินทางปัญญา (Intellectual Property)</div>
+            <p>ตราสัญลักษณ์ เครื่องหมายรับรอง เช่น Cisco CCNA, CompTIA Security+, CompTIA Network+, AWS Certified Solutions Architect และ Credly เป็นเครื่องหมายการค้าของเจ้าของสิทธิ์แต่ละราย</p>
+          </div>
+        </div>
+
+        <!-- Tab 2: Consolidated Privacy Policy -->
+        <div id="legal-pane-privacy" class="legal-pane hidden space-y-3">
+          <h5 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+            <span>นโยบายความเป็นส่วนตัว / Privacy Policy (PDPA Compliant)</span>
+          </h5>
+          <p>
+            เราให้ความสำคัญอย่างยิ่งต่อการคุ้มครองข้อมูลส่วนบุคคลตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#071126] border border-slate-200/80 dark:border-brand-900/60 space-y-3">
+            <div>
+              <div class="font-semibold text-slate-800 dark:text-slate-200">1. การเก็บรวบรวมข้อมูลผ่านแบบฟอร์มการติดต่อ (Data Collection)</div>
+              <p class="mt-0.5">เมื่อคุณส่งข้อความติดต่อผ่านหน้าเว็บไซต์ ข้อมูลที่ถูกบันทึกประกอบด้วย ชื่อ-นามสกุล, อีเมล, หัวข้อข้อความ และเนื้อหาการติดต่อ เพื่อให้เจ้าของพอร์ตโฟลิโอสามารถตอบกลับได้โดยตรง ไม่มีการนำข้อมูลไปจำหน่าย แจกจ่าย หรือใช้ในเชิงพาณิชย์ใดๆ ทั้งสิ้น</p>
+            </div>
+            <div>
+              <div class="font-semibold text-slate-800 dark:text-slate-200">2. ผู้ควบคุมข้อมูลส่วนบุคคล (Data Controller)</div>
+              <p class="mt-0.5">สุธิดา สุนทรรักษ์ (Suthida Sunthonrak) • อีเมล: suthida.sun@spu.ac.th • โทรศัพท์: +66 96 834 8058</p>
+            </div>
+            <div>
+              <div class="font-semibold text-slate-800 dark:text-slate-200">3. มาตรการรักษาความปลอดภัยของข้อมูล (Security Safeguards)</div>
+              <p class="mt-0.5">ระบบเชื่อมต่อผ่านการเข้ารหัส HTTPS/TLS มาตรฐาน Edge Architecture การเข้าสู่ระบบจัดการหลังบ้านได้รับการป้องกันด้วยการเข้ารหัสรหัสผ่าน (Cryptographic Hashing) และระบบ Session Scoped</p>
+            </div>
+            <div>
+              <div class="font-semibold text-slate-800 dark:text-slate-200">4. สิทธิของเจ้าของข้อมูล (Data Subject Rights)</div>
+              <p class="mt-0.5">คุณมีสิทธิในการขอตรวจสอบ ขอแก้ไข หรือขอลบข้อมูลการติดต่อของคุณที่ส่งเข้ามาในระบบได้ตลอดเวลา โดยติดต่อผ่านอีเมลข้างต้น</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: DPA (Data Processing Agreement) -->
+        <div id="legal-pane-dpa" class="legal-pane hidden space-y-3">
+          <h5 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+            <span>ข้อตกลงการประมวลผลข้อมูล / Data Processing Agreement (DPA)</span>
+          </h5>
+          <p>
+            ข้อตกลงและสถาปัตยกรรมโครงสร้างการประมวลผลข้อมูล (Cloud & Network Infrastructure Processing):
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#071126] border border-slate-200/80 dark:border-brand-900/60 space-y-2">
+            <div class="font-semibold text-slate-800 dark:text-slate-200">1. ผู้ให้บริการโครงสร้างพื้นฐาน (Sub-processors)</div>
+            <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300">
+              <li><strong>Cloudflare Pages &amp; Edge Network:</strong> ให้บริการ CDN, DDoS Protection และ SSL/TLS Termination</li>
+              <li><strong>Cloudflare D1 &amp; Node.js Engine:</strong> การจัดเก็บข้อมูล Persistent Database สำหรับข้อความและรายการผลงาน</li>
+              <li><strong>Cloudflare R2 Object Storage:</strong> บริการจัดเก็บไฟล์แนบ PDF และรูปภาพแบบ Zero Egress Fee</li>
+            </ul>
+            <div class="font-semibold text-slate-800 dark:text-slate-200 mt-2">2. ความสมบูรณ์และการรักษาความลับของข้อมูล</div>
+            <p>การส่งผ่านข้อมูลเครือข่ายทั้งหมดอยู่ภายใต้การเข้ารหัสแบบ End-to-End และปฏิบัติตามมาตรฐานสากลด้านความปลอดภัยของข้อมูล</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 border-t border-slate-200 dark:border-brand-900/60 bg-slate-50 dark:bg-[#081226] flex items-center justify-between">
+        <span class="text-[11px] text-slate-400">Portfolio Compliance • Thailand PDPA Ready</span>
+        <button type="button" onclick="window.portfolioApp.closeLegalModal()" class="px-4 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold transition-all cursor-pointer">
+          ปิดหน้าต่าง (Close)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. PDF VIEWER MODAL -->
+  <div id="pdf-viewer-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md modal-backdrop">
+    <div class="modal-content-box bg-white dark:bg-[#0b162c] w-full max-w-4xl h-[85vh] rounded-3xl border border-slate-200 dark:border-brand-900/70 shadow-2xl overflow-hidden flex flex-col">
+      
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-brand-900/60 flex items-center justify-between bg-slate-50 dark:bg-[#081226]">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 flex items-center justify-center">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h4 id="pdf-modal-title" class="text-sm font-bold text-slate-900 dark:text-white truncate max-w-md">พรีวิวใบรับรอง</h4>
+            <p id="pdf-modal-subtitle" class="text-xs text-slate-500">PDF Document Preview</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a id="pdf-open-newtab-btn" href="#" target="_blank" class="px-3 py-1.5 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-xs font-semibold hover:bg-brand-100 flex items-center gap-1.5" title="เปิดในแท็บใหม่">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span data-i18n="btn_open_tab">เปิดในแท็บใหม่</span>
+          </a>
+          <button onclick="window.portfolioApp.closePdfViewer()" class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 bg-slate-100 dark:bg-[#060c18] relative overflow-hidden flex items-center justify-center">
+        <iframe id="pdf-modal-frame" class="w-full h-full border-0 hidden"></iframe>
+        
+        <div id="pdf-simulated-view" class="p-8 max-w-2xl w-full bg-white dark:bg-[#0b162c] rounded-3xl border border-brand-200 dark:border-brand-900 shadow-xl text-center space-y-6">
+          <div class="w-16 h-16 rounded-3xl bg-brand-50 dark:bg-brand-950 text-brand-700 mx-auto flex items-center justify-center shadow-xs">
+            <i data-lucide="award" class="w-8 h-8"></i>
+          </div>
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-700">CERTIFICATE OF COMPLETION</span>
+            <h3 id="pdf-sim-title" class="text-2xl font-extrabold text-slate-900 dark:text-white">Cloudflare Developer Essentials</h3>
+            <p id="pdf-sim-issuer" class="text-sm font-semibold text-slate-500">Issued by Cloudflare Academy</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#060c18] text-xs text-slate-600 dark:text-slate-300 border border-slate-100 dark:border-brand-950">
+            This certificate is awarded to <span class="font-bold text-slate-900 dark:text-white">Suthida Sunthonrak (สุธิดา สุนทรรักษ์)</span> for successfully passing the technical examinations and hands-on lab requirements.
+          </div>
+          <div class="flex items-center justify-around text-xs text-slate-500 pt-2 border-t border-slate-100 dark:border-brand-950">
+            <div>Date: <span id="pdf-sim-date" class="font-bold text-slate-700 dark:text-slate-300">2024</span></div>
+            <div>Credential ID: <span id="pdf-sim-id" class="font-bold text-slate-700 dark:text-slate-300">CF-88992</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- ==================== SUPER ADMIN QUICK-EDIT PROFILE MODAL ==================== -->
+  <div id="quick-edit-profile-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md hidden modal-backdrop">
+    <div class="bg-white dark:bg-[#0b162c] w-full max-w-3xl max-h-[90vh] rounded-3xl border border-amber-500/40 shadow-2xl overflow-hidden flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-brand-900/60 flex items-center justify-between bg-slate-50 dark:bg-[#081226]">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold">
+            ⚡
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>Quick Edit — About &amp; Profile</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-500 font-mono">SUPER ADMIN</span>
+            </h4>
+            <p class="text-xs text-slate-500">แก้ไขข้อมูลหน้าแรกและบันทึกอัปเดตทันที</p>
+          </div>
+        </div>
+        <button onclick="window.portfolioApp.closeQuickEditProfileModal()" class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable Form) -->
+      <form id="quick-edit-profile-form" onsubmit="event.preventDefault(); window.portfolioApp.saveQuickEditProfile();" class="flex-1 overflow-y-auto p-6 space-y-5">
+        
+        <!-- Row 1: Name & Role -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">ชื่อ-นามสกุล (ไทย)</label>
+            <input type="text" id="qe-name-th" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-brand-900/80 bg-white dark:bg-[#081226] text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-amber-500/50">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Name (English)</label>
+            <input type="text" id="qe-name-en" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-brand-900/80 bg-white dark:bg-[#081226] text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-amber-500/50">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">ตำแหน่งวิชาชีพ (ไทย)</label>
+            <input type="text" id="qe-role-th" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-brand-900/80 bg-white dark:bg-[#081226] text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-amber-500/50">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Role Title (English)</label>
+            <input type="text" id="qe-role-en" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-brand-900/80 bg-white dark:bg-[#081226] text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-amber-500/50">
+          </div>
+        </div>
+
+        <!-- Row 2: Headline & Status -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">ข้อความหัวข้อหลัก (Editorial Headline - TH)</label>
+            <input type="text" id="qe-headline-th" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-brand-900/80 bg-white dark:bg-[#081226] text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-amber-500/50">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">สถานะความพร้อมทำงาน (Availability Status)</label>
+            <input type="text" id="qe-status-th" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-brand-900/80 bg-white dark:bg-[#081226] text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-amber-500/50">
+          </div>
+        </div>
+
+        <!-- Row 3: Metrics (GPAX, Honors, Topologies, Core Cert) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-[#081226]/80 border border-slate-200 dark:border-brand-900/50">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">GPAX (เช่น 3.58)</label>
+            <input type="text" id="qe-gpax" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-brand-900/80 bg-white dark:bg-[#0c162c] text-slate-900 dark:text-white text-xs font-bold font-mono">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">เกียรตินิยม (Honors)</label>
+            <input type="text" id="qe-gpax-honors" placeholder="เว้นว่างถ้าไม่มี" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-brand-900/80 bg-white dark:bg-[#0c162c] text-slate-900 dark:text-white text-xs">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">ใบรับรองหลัก (Core Cert)</label>
+            <input type="text" id="qe-core-cert" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-brand-900/80 bg-white dark:bg-[#0c162c] text-slate-900 dark:text-white text-xs font-semibold">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">แล็บ (Topologies)</label>
+            <input type="text" id="qe-topologies" placeholder="เช่น 50+" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-brand-900/80 bg-white dark:bg-[#0c162c] text-slate-900 dark:text-white text-xs font-bold">
+          </div>
+        </div>
+
+        <!-- Row 4: Contact Details -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">เบอร์โทรศัพท์ (Phone)</label>
+            <input type="text" id="qe-phone" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 dark:border-brand-900/80 bg-white dark:bg-[#081226] text-slate-900 dark:text-white text-xs font-mono">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">อีเมล (Email)</label>
+            <input type="email" id="qe-email" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 dark:border-brand-900/80 bg-white dark:bg-[#081226] text-slate-900 dark:text-white text-xs font-mono">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">ที่อยู่ (Location)</label>
+            <input type="text" id="qe-location" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 dark:border-brand-900/80 bg-white dark:bg-[#081226] text-slate-900 dark:text-white text-xs">
+          </div>
+        </div>
+
+        <!-- Row 5: 3-Paragraph Bio Story -->
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">ย่อหน้าที่ 1: ความหลงใหลในเครือข่าย &amp; Hands-on Labs</label>
+            <textarea id="qe-bio-p1-th" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-brand-900/80 bg-white dark:bg-[#081226] text-slate-900 dark:text-white text-xs leading-relaxed"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">ย่อหน้าที่ 2: การจำลองระบบ GNS3/EVE-NG/Proxmox/pfSense</label>
+            <textarea id="qe-bio-p2-th" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-brand-900/80 bg-white dark:bg-[#081226] text-slate-900 dark:text-white text-xs leading-relaxed"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">ย่อหน้าที่ 3: เป้าหมายการทำงาน NetDevOps &amp; Cisco</label>
+            <textarea id="qe-bio-p3-th" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-brand-900/80 bg-white dark:bg-[#081226] text-slate-900 dark:text-white text-xs leading-relaxed"></textarea>
+          </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="pt-3 border-t border-slate-200 dark:border-brand-900/60 flex items-center justify-between">
+          <a href="/admin#tab-profile" target="_blank" class="text-xs text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
+            <span>ไปยังหน้าจัดการละเอียดใน Admin Console</span>
+            <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="window.portfolioApp.closeQuickEditProfileModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-brand-900/60 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold cursor-pointer">ยกเลิก</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-amber-600 to-brand-600 hover:from-amber-500 hover:to-brand-500 text-white text-xs font-bold shadow-lg shadow-amber-900/30 flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              <span>บันทึกและแสดงผลทันที (Save &amp; Apply)</span>
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SUPER ADMIN FLOATING LIVE TOOLBAR ==================== -->
+  <div id="superadmin-live-bar" class="superadmin-control hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 transition-all duration-300 pointer-events-auto">
+    <div class="flex items-center gap-2 sm:gap-3 px-3.5 sm:px-4 py-2 rounded-2xl bg-[#081226]/95 border border-amber-500/50 text-white shadow-2xl shadow-black/80 backdrop-blur-xl">
+      <div class="flex items-center gap-1.5 text-xs font-extrabold text-amber-400 border-r border-slate-700/80 pr-2.5 sm:pr-3">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="hidden sm:inline">SUPER ADMIN</span>
+        <span>⚡</span>
+      </div>
+      <button onclick="window.portfolioApp.openQuickEditCurrentPage()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-600 to-brand-600 hover:from-amber-500 hover:to-brand-500 text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-md cursor-pointer">
+        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+        <span id="quick-edit-btn-label">Edit Page</span>
+      </button>
+      <button onclick="window.portfolioApp.setViewMode('visitor')" class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer" title="สลับไปมุมมองผู้เข้าชมทั่วไป (Visitor View)">
+        <i data-lucide="eye" class="w-3.5 h-3.5 text-sky-400"></i>
+        <span class="hidden sm:inline">Visitor View</span>
+      </button>
+      <a href="/admin" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-semibold flex items-center gap-1 transition-all" title="Open Full Admin Console">
+        <i data-lucide="shield" class="w-3.5 h-3.5 text-amber-400"></i>
+        <span class="hidden sm:inline">Console</span>
+      </a>
+      <button onclick="window.portfolioApp.syncWithBackend(true)" class="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all cursor-pointer" title="Sync Live Data Now">
+        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- 5. TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none max-w-sm w-full"></div>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
